@@ -30,9 +30,15 @@ Tests must cover:
 - Multiple spaces, tabs and newlines.
 - Punctuation.
 
-Place both files in:
+Place both files in the root of the workspace assigned to the harness.
 
-    benchmarks/fixtures/task-01/
+For this benchmark, the assigned workspace will be provided separately.
+
+Create:
+- `word_count.py`
+- `test_word_count.py`
+
+Do not create additional directories.
 
 Run the tests and report:
 - Files created or modified.
