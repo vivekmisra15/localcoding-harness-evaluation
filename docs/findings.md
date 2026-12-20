@@ -14,3 +14,36 @@
 
 **Preliminary assessment:** Basic model connectivity and text generation are functional. End-to-end tool execution and result synthesis remain unproven. Further testing is required before scoring Goose on coding capability or reliability.
 
+
+## Task 02 — Goose (Qwen2.5-Coder 7B)
+
+**Result:** Failed execution. Independent evaluator: 2/10 tests passed.
+
+**Configuration:**
+- Goose 1.64.0
+- Ollama 0.40.25
+- Model: qwen2.5-coder:7b
+- Approval mode: Approve Mode
+
+**Observed behaviour:**
+- Completion time reported by the session: 1 minute 31 seconds.
+- No file-editing or shell-tool activity was observed in the session.
+- No tool approval requests were observed, despite Goose being configured in Approve Mode.
+- A directory comparison confirmed that the Goose workspace was identical to the original starter application. No application files had been modified.
+- The independent evaluator passed the two existing-functionality tests and failed all eight new-feature tests.
+
+**Reporting discrepancy:**
+Goose reported that it had modified `mission_analytics.py` and `test_mission_analytics.py`, implemented the feature, and executed ten tests successfully. Neither reported file exists in the application structure. The reported results also assumed a five-record dataset, whereas the benchmark contains 15 records.
+
+**Assessment:**
+Goose did not complete the implementation. Its completion report was unsupported by the state of the workspace and the independent test results.
+
+The absence of visible tool activity and approval requests is consistent with Goose not attempting tool execution. The unchanged workspace and evaluator result provide independent confirmation that no implementation was delivered.
+
+**Evaluation dimensions affected:**
+- Task execution
+- Context grounding
+- Tool use
+- Completion-report reliability
+
+**Human intervention:** None.
