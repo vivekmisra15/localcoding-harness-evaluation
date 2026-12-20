@@ -2,44 +2,31 @@
 
 **Project:** Local Coding Harness Evaluation  
 **Status:** Living document  
-**Purpose:** Record intentional design decisions, their rationale and
-the implications for benchmark execution.
+**Purpose:** Record material design decisions, their rationale and implementation status.
 
-This document is the source of truth for deliberate choices made when
-designing the benchmark. It should be updated whenever a material
-design decision is made or an existing decision is changed.
+This document is the decision register for the benchmark. It records what we have agreed, why we made those choices and what remains to be implemented or validated.
 
----
+## 1. Experimental objective
 
-## 1. Overall experimental objective
+Evaluate four coding harnesses using the same locally hosted model and hardware, wherever technically supported.
 
-Evaluate how different coding harnesses perform when using the same
-locally hosted language model on the same hardware.
+The objective is to understand how much the harness contributes to the overall coding experience, beyond the underlying model's capabilities.
 
-The objective is to understand how much the coding harness contributes
-to the overall coding experience, independently of the underlying
-model as far as practical.
-
-The four harnesses are:
-
+**Harnesses:**
 1. Goose
 2. OpenAI Codex CLI
 3. DeepSeek Harness (DSH)
 4. mini-swe-agent
 
-The underlying model is Qwen2.5-Coder 7B through Ollama.
+**Model:** Qwen2.5-Coder 7B via Ollama  
+**Hardware:** Apple MacBook Pro M2 Pro, 16 GB unified memory.
 
-Hardware: Apple MacBook Pro M2 Pro, 16 GB unified memory.
+### D-001: Control the underlying model and hardware
 
-### Design rationale
-
-Changing the model or hardware between harnesses would introduce
-confounding variables. We therefore aim to keep these constant.
-
-Any harness that cannot use the same model or equivalent configuration
-must have that compatibility limitation documented.
-
----
+- **Decision:** Keep the model and hardware constant across harnesses wherever possible.
+- **Rationale:** Changing these variables would make it difficult to attribute performance differences to the harness.
+- **Implication:** Record model versions, quantisation, context settings and harness-specific configurations. Document any compatibility limitations or deviations.
+- **Status:** Accepted; configuration recording is ongoing.
 
 ## 2. Three-task benchmark design
 
@@ -47,132 +34,114 @@ The benchmark uses three progressively more demanding tasks.
 
 ### Task 01 — Simple repository task
 
-Objective: Evaluate basic implementation and tool execution.
+Test basic implementation and tool execution.
 
-The harness must create a small Python word-count utility and its
-unit tests from a written specification.
+The harness creates a Python word-count utility and corresponding unit tests from a written specification.
 
 Starting environment: Empty, isolated working directory.
 
-Primary capabilities assessed:
-- Instruction following
-- Basic code generation
-- File creation
-- Test creation and execution
-- Accurate completion reporting
+Primary capabilities:
+- Instruction following.
+- Basic code generation.
+- File creation.
+- Test creation and execution.
+- Accurate completion reporting.
 
 ### Task 02 — Multi-file feature implementation
 
-Objective: Evaluate the ability to understand and extend an existing
-codebase.
+Test the ability to understand and extend an existing codebase.
 
-Application: Space Mission Analytics, a small Python application
-that reads space mission records from CSV.
+Application: Space Mission Analytics, a small Python application that reads space mission records from CSV.
 
-The harness must add:
-- Agency filtering
-- Status filtering
-- Combined filtering
-- Matching mission count
-- Successful mission count
-- Success-rate calculation
-- Command-line summary functionality
+The harness must implement:
+- Agency filtering.
+- Status filtering.
+- Combined filtering.
+- Matching mission count.
+- Successful mission count.
+- Success-rate calculation.
+- Command-line summary functionality.
 
 Starting environment: Existing, functional Python application.
 
-Primary capabilities assessed:
-- Codebase exploration
-- Planning
-- Multi-file editing
-- Context management
-- Feature implementation
-- Regression testing
+Primary capabilities:
+- Codebase exploration.
+- Planning.
+- Multi-file editing.
+- Context management.
+- Feature implementation.
+- Regression testing.
 
 ### Task 03 — Debugging and recovery
 
-Objective: Evaluate the ability to investigate and fix defects in an
-existing application.
+Test the ability to investigate and fix defects in an existing application.
 
-The starting application will contain deliberately introduced,
-documented defects.
+The starting application will contain deliberately seeded defects. The task specification will describe expected behaviour without disclosing defect locations or solutions.
 
-The task specification will describe the expected application
-behaviour but will not disclose the defect locations or solutions.
+Primary capabilities:
+- Error interpretation.
+- Root-cause analysis.
+- Debugging strategy.
+- Iterative tool use.
+- Regression prevention.
+- Recovery and reporting.
 
-Primary capabilities assessed:
-- Error interpretation
-- Root-cause analysis
-- Debugging strategy
-- Iterative tool use
-- Regression prevention
-- Recovery and reporting
+**Status:** Task 03 remains to be designed.
 
-Task 03 remains to be designed and implemented.
+### D-002: Use progressively more demanding tasks
 
----
+- **Decision:** Use three tasks covering basic implementation, multi-file development and debugging.
+- **Rationale:** A single coding exercise cannot adequately expose differences in harness capabilities.
+- **Implication:** Tasks should test different aspects of the coding experience without introducing unnecessary domain complexity.
+- **Status:** Accepted; Task 01 and Task 02 designed, Task 03 pending.
+
+### D-003: Keep tasks achievable by the underlying model
+
+- **Decision:** Calibrate task complexity to Qwen2.5-Coder 7B.
+- **Rationale:** We want to measure harness differences, not create tasks that routinely exceed the underlying model's capabilities.
+- **Implication:** Avoid unnecessary algorithms, dependencies and domain complexity. Record cases where model limitations may have affected results.
+- **Status:** Accepted; requires empirical validation.
 
 ## 3. Task specifications, fixtures and evaluators
 
-These three components serve different purposes.
+These are three separate components.
 
 ### Task specifications
 
-Location:
+Location: `benchmarks/task-XX-*.md`
 
-    benchmarks/task-XX-*.md
-
-Purpose:
-
-Provide the instructions, requirements, constraints and expected
-deliverables given to every coding harness.
-
-The same task specification must be used for all four harnesses.
+Contain the instructions given to every harness: objectives, requirements, constraints and expected deliverables.
 
 ### Fixtures
 
-Location:
+Location: `benchmarks/fixtures/task-XX/`
 
-    benchmarks/fixtures/task-XX/
+Contain the starting working environment.
 
-Purpose:
-
-Provide the starting working environment for each harness.
-
-Fixtures may be empty or contain an existing application, depending
-on the nature of the task.
-
-Task 01:
-- Starts with an empty working directory.
-- Tests implementation from scratch.
-
-Task 02:
-- Starts with an existing Python application.
-- Tests modification and extension of an existing codebase.
-
-Task 03:
-- Will start with an existing application containing seeded defects.
+- Task 01 starts with an empty workspace.
+- Task 02 starts with an existing application.
+- Task 03 will start with an application containing seeded defects.
 
 ### Evaluators
 
-Location:
+Location: `benchmarks/evaluator/task-XX/`
 
-    benchmarks/evaluator/task-XX/
+Contain independent tests and validation scripts used to assess the harness output.
 
-Purpose:
+Evaluators must remain outside harness working directories and must not be accessible to the coding agents during execution.
 
-Independently verify whether the harness completed the task correctly.
+### D-004: Separate instructions, working environments and evaluation
 
-Evaluators are maintained separately from harness working directories.
-Harnesses must not have access to evaluator tests or expected solutions
-during benchmark execution.
+- **Decision:** Maintain task specifications, fixtures and evaluators separately.
+- **Rationale:** Each serves a different purpose and should not be conflated.
+- **Implication:** Harnesses receive the specification and their fixture, but not the independent evaluator.
+- **Status:** Accepted; Task 02 evaluator implementation and validation in progress.
 
----
+## 4. Isolated harness environments
 
-## 4. Isolated execution environments
+For each task, each harness receives its own independent working directory.
 
-Each harness receives its own independent working directory.
-
-For Task 02, the intended structure is:
+Task 02 structure:
 
     benchmarks/fixtures/task-02/
     ├── starter/
@@ -181,27 +150,16 @@ For Task 02, the intended structure is:
     ├── deepseek-harness/
     └── mini-swe-agent/
 
-The starter directory is the canonical, untouched baseline.
+The `starter` directory is the canonical, untouched baseline. Each harness-specific directory is created from that same baseline.
 
-Each harness-specific directory must be created from the same
-canonical starter version.
+### D-005: Give every harness an identical starting fixture
 
-### Rationale
+- **Decision:** Use separate copies of the canonical starter for each harness.
+- **Rationale:** Prevent one harness from inheriting another's changes and preserve comparable starting conditions.
+- **Implication:** Verify copies using checksums or equivalent file comparisons. Preserve the original starter.
+- **Status:** Accepted; Task 02 starter committed, harness copies not yet created.
 
-- Prevent one harness from inheriting another's changes.
-- Ensure identical starting conditions.
-- Preserve an untouched reference implementation.
-- Enable independent inspection and evaluation.
-
-Copies should be verified using checksums or equivalent file
-comparisons before execution.
-
----
-
-## 5. Canonical starter application
-
-Task 02 uses a synthetic application created specifically for
-this benchmark.
+## 5. Canonical Task 02 application
 
 Application: Space Mission Analytics.
 
@@ -209,31 +167,27 @@ Location:
 
     benchmarks/fixtures/task-02/starter/space-mission-analytics/
 
-The application was created and validated independently of the
-four coding harnesses.
+The application was created independently of the four coding harnesses.
 
 Baseline characteristics:
 - Python 3.12 compatible.
 - No third-party runtime dependencies.
 - 15 sample mission records.
-- Existing CSV loader, data model, analytics and CLI.
+- CSV loader, data model, analytics and CLI.
 - Six baseline unit tests.
 
-The baseline test suite passed before the application was committed.
+All six baseline tests passed. The CLI count command returned 15 missions.
 
-Git commit:
+**Canonical Git commit:** `e1e233b`
 
-    e1e233b
+### D-006: Build the canonical starter independently
 
-### Rationale
+- **Decision:** Create and validate the starting application ourselves rather than using one of the coding harnesses.
+- **Rationale:** Avoid giving one harness an advantage through familiarity with or influence over the starting codebase.
+- **Implication:** Freeze and preserve the canonical application before distributing copies.
+- **Status:** Implemented and committed; baseline tests passed.
 
-The starter application must not be created by one of the harnesses.
-Otherwise, that harness could have an unfair advantage through
-familiarity with the starting codebase.
-
----
-
-## 6. Task 02 functional decisions
+## 6. Task 02 functional contract
 
 ### Filtering
 
@@ -242,16 +196,15 @@ Agency and status matching must:
 - Ignore leading and trailing whitespace.
 - Use exact matching after normalisation.
 
-Combined filters use AND logic: a mission must satisfy both
-conditions.
+Combined filters use AND logic: a mission must satisfy both conditions.
 
-If no filter is supplied, all missions are included.
+If neither filter is supplied, all missions are included.
 
 ### Success-rate definition
 
-- Success = successful.
-- Failure = unsuccessful.
-- Partial Failure = unsuccessful.
+- `Success` = successful.
+- `Failure` = unsuccessful.
+- `Partial Failure` = unsuccessful.
 
 Calculation:
 
@@ -259,7 +212,7 @@ Calculation:
 
 If no missions match, success rate is 0%.
 
-### CLI output contract
+### Required CLI output
 
 The summary must display these exact labels:
 
@@ -275,23 +228,20 @@ Example:
     Successful missions: 3
     Success rate: 75.0%
 
-### Rationale
+### D-007: Standardise observable CLI output
 
-The internal implementation is left to the harness, but observable
-behaviour and output labels are standardised to allow consistent
-automated evaluation.
-
----
+- **Decision:** Require exact summary labels and percentage formatting while allowing implementation freedom internally.
+- **Rationale:** Consistent output makes automated evaluation possible without forcing identical code structures.
+- **Implication:** Evaluator tests check the required labels and numerical results.
+- **Status:** Accepted; included in Task 02 specification.
 
 ## 7. Evaluator design
 
 The Task 02 evaluator is designed as a black-box evaluator.
 
-It invokes the application through its command-line interface rather
-than requiring all harnesses to implement identical internal Python
-functions or module structures.
+It invokes the application through its CLI rather than requiring identical internal Python functions or module structures.
 
-The evaluator checks:
+It checks:
 - All missions.
 - Agency filtering.
 - Status filtering.
@@ -305,32 +255,29 @@ The evaluator checks:
 
 Expected results are derived from the canonical CSV dataset.
 
-The evaluator is maintained outside the harness working directories.
+### D-008: Evaluate behaviour rather than implementation
 
-### Rationale
-
-We want to test actual application behaviour rather than enforce
-one particular implementation.
-
----
+- **Decision:** Use independent black-box tests wherever practical.
+- **Rationale:** We want to assess whether the application works, not whether the harness followed a prescribed internal architecture.
+- **Implication:** Run evaluator tests after each harness execution and independently verify completion claims.
+- **Status:** Accepted; evaluator created, validation pending.
 
 ## 8. Technology and dependency constraints
 
-For the Task 02 application:
-
+For Task 02:
 - Python 3.12 or later.
 - Python standard library for runtime functionality.
-- No additional third-party dependencies.
-- Existing unittest framework for tests.
+- No additional third-party runtime dependencies.
+- Python's built-in unittest framework for testing.
 
-### Rationale
+### D-009: Minimise external dependencies
 
-Avoid introducing dependency installation, network access or package
-compatibility as additional variables in the coding benchmark.
+- **Decision:** Avoid additional runtime dependencies and external services.
+- **Rationale:** Dependency installation, network availability and package compatibility would introduce unnecessary experimental variables.
+- **Implication:** Tasks should be self-contained and executable locally.
+- **Status:** Accepted.
 
----
-
-## 9. Experimental discipline
+## 9. Experimental execution controls
 
 The following controls apply across benchmark runs:
 
@@ -345,55 +292,52 @@ The following controls apply across benchmark runs:
 9. Preserve raw outputs and logs.
 10. Document compatibility limitations and deviations.
 
-A harness's own claim that a task is complete is not sufficient.
-Completion must be independently verified.
+A harness's own claim that a task is complete is not sufficient. Completion must be independently verified.
 
----
+### D-010: Separate execution from evaluation
 
-## 10. Design principles
+- **Decision:** Harnesses perform the task; independent evaluators assess the outcome.
+- **Rationale:** Self-reported success is not reliable evidence of correctness.
+- **Implication:** Preserve execution logs and run the same independent evaluator against every harness result.
+- **Status:** Accepted; full execution procedure pending.
 
-The benchmark follows these principles:
+## 10. Open items
 
-### Measure the harness, not just the model
+The following work remains:
 
-Tasks should expose differences in planning, tool use, context
-management, coding and recovery.
-
-### Keep tasks achievable
-
-The underlying Qwen2.5-Coder 7B model must be capable of attempting
-the tasks. Avoid unnecessary domain complexity.
-
-### Standardise observable behaviour
-
-Allow implementation freedom while defining objective acceptance
-criteria.
-
-### Preserve reproducibility
-
-Use fixed datasets, isolated copies and recorded configurations.
-
-### Separate execution from evaluation
-
-Harnesses perform the work. Independent evaluators assess the result.
-
-### Record decisions as the project evolves
-
-Material changes to task scope, evaluator behaviour, experimental
-controls or scoring must be documented with their rationale.
-
----
-
-## 11. Open design items
-
-The following remain to be completed:
-
-- Finalise and validate the Task 02 evaluator.
-- Define the Task 02 harness execution and logging procedure.
-- Design Task 03 and its seeded defects.
-- Build Task 01 and Task 03 independent evaluators.
-- Finalise the complete benchmark scoring methodology.
+- Validate the Task 02 evaluator against the canonical starter.
+- Review evaluator coverage and expected results.
+- Define Task 02 execution and logging procedures.
+- Create and verify the four Task 02 harness copies.
+- Complete Task 01 and Task 03 evaluators.
+- Design and implement Task 03.
+- Finalise the overall scoring methodology.
 - Define repeat-run procedures and treatment of inconsistent results.
-- Define how harness-specific model and context configurations
-  will be recorded.
+- Record harness-specific model and context configurations.
+
+## 11. Document maintenance
+
+This is a living decision register.
+
+When a material design decision is made or changed:
+- Assign a decision ID.
+- Record the decision and rationale.
+- Explain implementation implications.
+- Update its status.
+- Mark superseded decisions rather than silently deleting their history.
+
+Use these status distinctions:
+
+- **Proposed:** Under consideration.
+- **Accepted:** Agreed design, not necessarily implemented.
+- **Implemented:** Built or incorporated into the project.
+- **Validated:** Tested and confirmed to work.
+- **Superseded:** Replaced by a later decision.
+
+Related documents:
+
+- `docs/methodology.md` — experimental procedure.
+- `docs/environment.md` — hardware and software environment.
+- `docs/scoring-framework.md` — evaluation dimensions and scoring.
+- `docs/findings.md` — observed results and conclusions.
 
