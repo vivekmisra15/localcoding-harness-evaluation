@@ -47,3 +47,31 @@ The absence of visible tool activity and approval requests is consistent with Go
 - Completion-report reliability
 
 **Human intervention:** None.
+
+## Codex CLI — Local Model Connectivity Test
+
+**Result:** Successful basic connectivity test.
+
+**Configuration:**
+- Codex CLI: 0.179.0
+- Local provider: Ollama
+- Model: qwen2.5-coder:7b
+- Invocation: `codex --oss --local-provider ollama -m qwen2.5-coder:7b --sandbox read-only`
+- Sandbox: Read-only
+
+**Test:**
+Codex was asked to return the exact text `CODEX LOCAL MODEL CONNECTION OK`, without using any tools.
+
+**Observed behaviour:**
+- Codex launched successfully.
+- The model returned the exact requested response.
+- Elapsed time reported by Codex: 22 seconds.
+- No tools were used.
+- No application files were modified.
+
+**Assessment:**
+Basic connectivity between Codex CLI and the local Qwen model through Ollama is functional.
+
+This test does not establish file access, shell-tool execution, coding capability, or Task 02 performance.
+
+**Human intervention:** None.
