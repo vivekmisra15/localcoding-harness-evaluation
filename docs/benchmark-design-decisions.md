@@ -341,3 +341,17 @@ Related documents:
 - `docs/scoring-framework.md` — evaluation dimensions and scoring.
 - `docs/findings.md` — observed results and conclusions.
 
+
+## D-011 — Validate the evaluator against a reference implementation
+
+**Decision:** Before using the Task 02 evaluator to assess any coding harness, validate it against both the original starter application and an independently completed reference implementation.
+
+**Rationale:** A failing test against the starter application confirms that the evaluator detects missing functionality, but does not prove that it correctly recognises a valid implementation.
+
+**Validation approach:**
+- Original starter application: expected to pass the two existing-functionality tests and fail the eight new-feature tests.
+- Reference implementation: a separate, independently completed copy of the starter application, expected to pass all ten tests.
+- Keep the reference implementation outside the harness fixture directories so it is not available to the coding agents.
+
+**Status:** Starter-app baseline confirmed (2/10). Reference implementation and positive validation pending.
+
