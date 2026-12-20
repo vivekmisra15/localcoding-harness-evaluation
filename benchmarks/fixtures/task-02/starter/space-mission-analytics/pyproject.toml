@@ -1,0 +1,9 @@
+[project]
+name = "space-mission-analytics"
+version = "0.1.0"
+description = "A small application for analysing space mission records"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"
