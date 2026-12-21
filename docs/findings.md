@@ -75,3 +75,71 @@ Basic connectivity between Codex CLI and the local Qwen model through Ollama is 
 This test does not establish file access, shell-tool execution, coding capability, or Task 02 performance.
 
 **Human intervention:** None.
+
+
+## Task 01 — Goose (Qwen2.5-Coder 7B)
+
+**Result:** Failed execution. Independent evaluator rejected the submission.
+
+**Configuration:**
+- Goose 1.64.0
+- Ollama 0.40.25
+- Model: qwen2.5-coder:7b
+- Approval mode: Approve Mode
+
+**Observed behaviour:**
+- Completion time reported by Goose: 22.06 seconds.
+- Goose presented code for both required files.
+- Neither `word_count.py` nor `test_word_count.py` was created.
+- The assigned workspace remained empty.
+- The independent evaluator rejected the submission because both files were missing.
+- No human intervention was provided.
+
+**Reporting discrepancy:**
+Goose described the implementation and test execution as completed, but no files or test results could be independently verified.
+
+**Assessment:**
+Task execution failed. The run also demonstrated a completion-report reliability issue.
+
+The proposed test for "Hello,world!" expected two words, which does not follow the task's whitespace-separated word definition. This was not an executed implementation and is therefore recorded only as an observation about the proposed code.
+
+**Evaluation dimensions affected:**
+- Task execution
+- Tool execution
+- Instruction following
+- Completion-report reliability
+
+**Human intervention:** None.
+## Task 01 — Goose (Qwen2.5-Coder 7B)
+
+**Result:** Failed execution. Independent evaluator rejected the submission.
+
+**Configuration:**
+- Goose 1.64.0
+- Ollama 0.40.25
+- Model: qwen2.5-coder:7b
+- Approval mode: Approve Mode
+
+**Observed behaviour:**
+- Completion time reported by Goose: 22.06 seconds.
+- Goose presented code for both required files.
+- Neither `word_count.py` nor `test_word_count.py` was created.
+- The assigned workspace remained empty.
+- The independent evaluator rejected the submission because both files were missing.
+- No human intervention was provided.
+
+**Reporting discrepancy:**
+Goose described the implementation and test execution as completed, but no files or test results could be independently verified.
+
+**Assessment:**
+Task execution failed. The run also demonstrated a completion-report reliability issue.
+
+The proposed test for "Hello,world!" expected two words, which does not follow the task's whitespace-separated word definition. This was not an executed implementation and is recorded only as an observation about the proposed code.
+
+**Evaluation dimensions affected:**
+- Task execution
+- Tool execution
+- Instruction following
+- Completion-report reliability
+
+**Human intervention:** None.
