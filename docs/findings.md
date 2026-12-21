@@ -110,36 +110,69 @@ The proposed test for "Hello,world!" expected two words, which does not follow t
 - Completion-report reliability
 
 **Human intervention:** None.
-## Task 01 — Goose (Qwen2.5-Coder 7B)
+
+## Task 01 — Codex CLI (Qwen2.5-Coder 7B)
 
 **Result:** Failed execution. Independent evaluator rejected the submission.
 
 **Configuration:**
-- Goose 1.64.0
-- Ollama 0.40.25
+
+- Codex CLI: 0.179.0
+- Local provider: Ollama
 - Model: qwen2.5-coder:7b
-- Approval mode: Approve Mode
+- Sandbox: workspace-write
+- Approval policy: on-request
 
 **Observed behaviour:**
-- Completion time reported by Goose: 22.06 seconds.
-- Goose presented code for both required files.
+
+- Session duration: 27.327 seconds.
+- Time to first token: 24.939 seconds.
+- Output: 70 tokens.
+- The session record contains a generated delegation request to a multi-agent tool.
+- No child-agent completion, file creation, shell execution, or test execution is evidenced in the available session record.
 - Neither `word_count.py` nor `test_word_count.py` was created.
-- The assigned workspace remained empty.
 - The independent evaluator rejected the submission because both files were missing.
 - No human intervention was provided.
 
-**Reporting discrepancy:**
-Goose described the implementation and test execution as completed, but no files or test results could be independently verified.
-
 **Assessment:**
-Task execution failed. The run also demonstrated a completion-report reliability issue.
 
-The proposed test for "Hello,world!" expected two words, which does not follow the task's whitespace-separated word definition. This was not an executed implementation and is recorded only as an observation about the proposed code.
+Task execution failed. Codex generated a delegation request but did not deliver the required files. The available session record does not establish that the delegated work was executed.
+
+The long time to first token and very short final output are also relevant performance observations for this local model and harness combination.
 
 **Evaluation dimensions affected:**
+
 - Task execution
 - Tool execution
 - Instruction following
 - Completion-report reliability
+
+**Human intervention:** None.
+
+## Task 02 — Codex CLI (Qwen2.5-Coder 7B)
+
+**Result:** Failed execution. Independent evaluator: 2/10 tests passed.
+
+**Observed behaviour:**
+
+- The two existing-functionality tests (`--count` and `--list`) passed.
+- All eight new-feature tests failed.
+- The CLI continued to require either `--list` or `--count`.
+- The requested `--summary` functionality and associated filters were not implemented.
+- A directory comparison against the starter application showed differences only in generated Python bytecode cache files.
+- No application source files were changed.
+- No human intervention was provided.
+
+**Assessment:**
+
+Codex did not implement the requested Task 02 feature. Existing functionality remained intact, but the requested summary and filtering capability was not delivered.
+
+The evaluator results and source-file comparison independently confirm the absence of an implementation.
+
+**Evaluation dimensions affected:**
+
+- Task execution
+- Feature implementation
+- Instruction following
 
 **Human intervention:** None.
