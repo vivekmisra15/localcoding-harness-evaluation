@@ -286,4 +286,37 @@ Where evidence sources disagree, the discrepancy is retained rather than silentl
 
 ## Next run
 
-The next planned experiment is AIDER-T02: run Aider against the dedicated Task 02 fixture, preserve the session and workspace evidence, and independently evaluate the resulting implementation.
+AIDER-T02 has been completed. The result and supporting evidence are recorded below.
+
+## AIDER-T02 — Task 02 multi-file feature
+
+### Implementation
+
+- Harness: Aider.
+- Model: qwen2.5-coder:7b via Ollama.
+- Target: dedicated Task 02 Aider workspace.
+- Aider created three files in the workspace root: `mission_filter.py`, `cli.py`, and `test_mission_filter.py`.
+- The new files were not integrated into the existing `src/mission_analytics` package.
+- The existing package CLI remained unchanged.
+- Aider did not run tests; automatic testing was disabled.
+
+### Independent evaluation
+
+- Evaluator: `benchmarks/evaluator/task-02/run_evaluator.py`.
+- Tests run: 10.
+- Passed: 2.
+- Failed: 8.
+- Errors: 0.
+- Result: **Failed (2/10; 20%).**
+
+The existing `--count` and `--list` regression tests passed. All eight summary tests failed because the application CLI did not recognise `--summary` and continued to require either `--list` or `--count`.
+
+The evaluator therefore could not exercise the filtering and summary implementation through the required application interface. This is primarily an integration and workspace-placement failure; the filtering logic was not independently validated.
+
+### Evidence and limitations
+
+- Aider LLM history preserved at `/tmp/aider-task02-llm-history.txt`.
+- Aider chat and input histories preserved in the repository root.
+- Independent evaluator completed in approximately 0.3 seconds.
+- No Aider implementation changes were made after evaluation.
+- Aider generation duration and token usage were not captured in the evidence reviewed.

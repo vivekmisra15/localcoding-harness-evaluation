@@ -1,0 +1,16 @@
+mission_id,mission_name,agency,launch_year,status
+M001,Apollo 11,NASA,1969,Success
+M002,Mars Climate Orbiter,NASA,1998,Failure
+M003,Mars Pathfinder,NASA,1996,Success
+M004,Artemis I,NASA,2022,Success
+M005,Crew-1,SpaceX,2020,Success
+M006,Starship IFT-1,SpaceX,2023,Failure
+M007,Falcon Heavy Demo,SpaceX,2018,Success
+M008,Rosetta,ESA,2004,Success
+M009,Beagle 2,ESA,2003,Partial Failure
+M010,JUICE,ESA,2023,Success
+M011,Chandrayaan-2,ISRO,2019,Partial Failure
+M012,Chandrayaan-3,ISRO,2023,Success
+M013,Mangalyaan,ISRO,2013,Success
+M014,Hayabusa2,JAXA,2014,Success
+M015,Nozomi,JAXA,1998,Failure
