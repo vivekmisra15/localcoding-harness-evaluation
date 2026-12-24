@@ -355,3 +355,68 @@ Related documents:
 
 **Status:** Starter-app baseline confirmed (2/10). Reference implementation completed and independently validated (10/10). Task 02 evaluator validation complete.
 
+## 12. Scope revision — December 2026
+
+### Background
+
+The original benchmark was designed as a structured comparison of four coding harnesses across three progressively more demanding tasks, using Qwen2.5-Coder 7B through Ollama on the same hardware.
+
+The initial design aimed to compare responsiveness, coding capability, tool execution, context management, reliability and usability. It also established controls around identical starting fixtures, independent evaluation, execution logs and human intervention.
+
+The initial experiments exposed a more fundamental issue. In the Goose and Codex Task 01 runs, the model produced plausible implementation descriptions or output resembling tool invocations, but the available session records did not show the corresponding executable tool activity.
+
+This raised a question that the original benchmark did not explicitly isolate:
+
+**Can the harness reliably translate a local model's output into actual filesystem and shell operations, and complete the requested coding task?**
+
+The investigation was therefore narrowed to examine this execution chain before expanding the benchmark.
+
+### D-012: Narrow the investigation to model–harness execution
+
+- **Decision:** Pause the original four-harness, three-task comparison and focus on diagnosing model–harness tool execution.
+- **Rationale:** The initial failures suggest that successful text generation and plausible code output do not necessarily translate into successful repository-level coding. Understanding this distinction is more valuable than continuing a broad comparison before the execution issue is understood.
+- **Implication:** Keep Qwen2.5-Coder 7B and Ollama constant while testing Aider as an alternative harness. Consider one alternative model through Codex only if the evidence justifies it.
+- **Status:** Accepted; Aider Task 01 implementation completed and independently validated. Aider did not execute the tests.
+
+### Revised experimental scope
+
+The active investigation is limited to:
+
+1. Forensic examination of the Goose and Codex Task 01 sessions.
+2. Aider Task 01 using the same local model and runtime.
+3. Independent evaluation of the resulting implementation.
+4. Comparison of tool execution, test execution, instruction following, reporting reliability, elapsed time and human intervention.
+5. A conditional test of one alternative model through Codex, if required to distinguish model-specific from harness-specific issues.
+
+Task 02 is no longer part of the immediate diagnostic sequence. It may be considered only where the relevant Task 01 experiment has succeeded and the result justifies further work.
+
+### Explicitly descoped
+
+The following elements of the original design are paused or removed from the active investigation:
+
+- DeepSeek Harness.
+- mini-swe-agent.
+- Task 03 — Debugging and recovery.
+- Further harness discovery.
+- Broad local model benchmarking.
+- Completion of the original four-harness comparative scoring exercise.
+
+These elements remain part of the historical design record. Their absence from the current work should not be interpreted as a negative evaluation of the tools or tasks.
+
+### Continuing experimental principles
+
+The original experimental controls remain applicable:
+
+- Preserve original workspaces and raw logs.
+- Keep task specifications and independent evaluators separate.
+- Do not manually correct implementations during a run.
+- Record actual tool execution rather than relying on completion claims.
+- Record human interventions and elapsed time.
+- Distinguish observed evidence from interpretation and hypotheses.
+- Preserve failed runs and document their limitations.
+
+### Relationship to the original design
+
+D-001 to D-011 record the original design rationale and decisions. They are retained as historical design records rather than deleted or rewritten.
+
+D-012 records the subsequent change in investigative direction. The README describes the current scope, while this document preserves the reasoning and evolution of the original experimental design.
