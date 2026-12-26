@@ -25,3 +25,7 @@ build/
 # Temporary logs
 logs/*
 !logs/.gitkeep
+
+# Aider local history
+.aider.chat.history.md
+.aider.input.history
